@@ -1,0 +1,14 @@
+﻿------------------------------------------------------------
+  Gamelog
+  Listener: Test Pilot Alpha
+  Session Started: 2026.01.01 12:00:00
+------------------------------------------------------------
+[ 2026.01.01 12:00:05 ] (None) Undocking from Testbase I - Moon 1 - Fake Station to Fakesys solar system.
+[ 2026.01.01 12:01:10 ] (None) Jumping from Fakesys to Otherfake
+[ 2026.01.01 12:02:00 ] (combat) <color=0xff00ffff><b>412</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Test Pilot Bravo[TSTB](Caracal)</b><font size=10><color=0x77ffffff> - Scourge Heavy Missile - Hits
+[ 2026.01.01 12:02:02 ] (combat) <color=0xffcc0000><b>133</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Test Pilot Bravo[TSTB](Caracal)</b><font size=10><color=0x77ffffff> - 425mm AutoCannon II - Smashes
+[ 2026.01.01 12:02:04 ] (combat) Your group of 425mm AutoCannon II misses Test Pilot Bravo[TSTB](Caracal) completely - 425mm AutoCannon II
+[ 2026.01.01 12:02:06 ] (combat) <color=0xffccff66><b>250</b><color=0x77ffffff><font size=10> remote armor repaired to </font><b><color=0xffffffff><font size=12><color=0xFFFEFF6F>Test Pilot Alpha</b><color=0xFFFFFFFF><b> -</b><color=0x77ffffff><font size=10> - Medium Remote Armor Repairer II</font>
+[ 2026.01.01 12:02:08 ] (notify) Loading the Scourge Heavy Missile into the Heavy Missile Launcher II; this will take approximately 10 seconds.
+[ 2026.01.01 12:02:20 ] (notify) Test Pilot Bravo is warp scrambling you.
+[ 2026.01.01 12:02:30 ] (question) Are you sure?

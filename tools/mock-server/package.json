@@ -1,0 +1,16 @@
+{
+  "name": "@td-warfare/mock-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Express implementation of the companion API contract, for development and tests. Loopback only.",
+  "dependencies": {
+    "@td-warfare/contract": "*",
+    "express": "^5.3.0"
+  },
+  "devDependencies": { "@types/express": "^5.0.6" },
+  "scripts": {
+    "start": "node --experimental-strip-types --no-warnings=ExperimentalWarning src/main.ts",
+    "ctl": "node --experimental-strip-types --no-warnings=ExperimentalWarning src/ctl.ts"
+  }
+}

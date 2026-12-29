@@ -1,0 +1,9 @@
+{
+  "name": "@td-warfare/log-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure TypeScript parser for EVE Online Gamelog lines. No I/O.",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run" }
+}

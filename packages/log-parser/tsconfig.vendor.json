@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rewriteRelativeImportExtensions": true,
+    "declaration": false,
+    "sourceMap": false,
+    "removeComments": false,
+    "rootDir": "src",
+    "outDir": "../../.vendor/log-parser"
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,1940 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fixture: every real layout > [ 2026.03.02 18:27:00 ] (hint) [shaped] Attempting to join a channel 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "hint",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 18:27:00 ] (hint) [shaped] Attempting to join a channel",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T18:27:00Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 18:52:52 ] (None) Jumping from Palas to Gidali 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "location",
+  "layer": null,
+  "lineType": "None",
+  "location": {
+    "from": "Palas",
+    "system": "Gidali",
+    "via": "jump",
+  },
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 18:52:52 ] (None) Jumping from Palas to Gidali",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T18:52:52Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 18:54:46 ] (None) Jumping from Gidali to Molea 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "location",
+  "layer": null,
+  "lineType": "None",
+  "location": {
+    "from": "Gidali",
+    "system": "Molea",
+    "via": "jump",
+  },
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 18:54:46 ] (None) Jumping from Gidali to Molea",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T18:54:46Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 19:03:07 ] (question) [shaped] Are you sure that you want to <X> th 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "question",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 19:03:07 ] (question) [shaped] Are you sure that you want to <X> this <X>?",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T19:03:07Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 19:04:23 ] (info) [shaped] <X> no <X> for your <X> have been <X> yo 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "info",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 19:04:23 ] (info) [shaped] <X> no <X> for your <X> have been <X> you, or your <X> be <X>.",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T19:04:23Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 19:09:18 ] (notify) [shaped] Autopilot <X> 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "notify",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 19:09:18 ] (notify) [shaped] Autopilot <X>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T19:09:18Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 22:06:22 ] (combat) <color=0xffcc0000><b>944</b> <color=0x77ffffff> 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 944,
+  "deflected": null,
+  "kind": "damage_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 02",
+    "ship": "Gnosis",
+    "ticker": "TK01",
+  },
+  "quality": "hits",
+  "qualityText": "Hits",
+  "raw": "[ 2026.03.02 22:06:22 ] (combat) <color=0xffcc0000><b>944</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Pilot 02[TK01](Gnosis)</b><font size=10><color=0x77ffffff> - Heavy Modulated Energy Beam I - Hits",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T22:06:22Z",
+  "weapon": "Heavy Modulated Energy Beam I",
+  "weaponClass": "turret",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 22:06:23 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b 1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 02",
+    "ship": "Gnosis",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 02",
+    "ship": "Gnosis",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 22:06:23 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Gnosis </font size></color>  <color="0xffCCFF99"> Pilot 02 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!",
+  "reload": null,
+  "tackle": "disruption",
+  "timestamp": "2026-03-02T22:06:23Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 22:06:24 ] (combat) <color=0xffcc0000><b>2592</b> <color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 2592,
+  "deflected": null,
+  "kind": "damage_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 03",
+    "ship": "Oracle",
+    "ticker": "TK01",
+  },
+  "quality": "hits",
+  "qualityText": "Hits",
+  "raw": "[ 2026.03.02 22:06:24 ] (combat) <color=0xffcc0000><b>2592</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Pilot 03[TK01](Oracle)</b><font size=10><color=0x77ffffff> - Mega Pulse Laser II - Hits",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-02T22:06:24Z",
+  "weapon": "Mega Pulse Laser II",
+  "weaponClass": "turret",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 22:06:42 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 05",
+    "ship": null,
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 02",
+    "ship": "Gnosis",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 22:06:42 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>Pilot 05</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Gnosis </font size></color>  <color="0xffCCFF99"> Pilot 02 </color> ",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-02T22:06:42Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 22:06:44 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 05",
+    "ship": null,
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 04",
+    "ship": "Oracle",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 22:06:44 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>Pilot 05</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Oracle </font size></color>  <color="0xffCCFF99"> Pilot 04 </color> ",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-02T22:06:44Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.02 22:32:29 ] (notify) Loading the Advanced Heavy Assault Missile into 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "reload",
+  "layer": null,
+  "lineType": "notify",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.02 22:32:29 ] (notify) Loading the Advanced Heavy Assault Missile into the Missile Launcher Heavy Assault; this will take approximately 10 seconds.",
+  "reload": {
+    "charge": "Advanced Heavy Assault Missile",
+    "moduleGroup": "Missile Launcher Heavy Assault",
+    "seconds": 10,
+  },
+  "tackle": null,
+  "timestamp": "2026-03-02T22:32:29Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.03 02:11:28 ] (warning) [shaped] If you self-destruct your ship you wi 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "warning",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.03 02:11:28 ] (warning) [shaped] If you self-destruct your ship you will <X> it! Are you sure you want to <X> the <N> <X> self-destruct <X>?",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-03T02:11:28Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.03 03:25:16 ] (notify) Loading the Advanced Heavy Missile into the Mis 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "reload",
+  "layer": null,
+  "lineType": "notify",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.03 03:25:16 ] (notify) Loading the Advanced Heavy Missile into the Missile Launcher Rapid Heavy; this will take approximately 35 seconds.",
+  "reload": {
+    "charge": "Advanced Heavy Missile",
+    "moduleGroup": "Missile Launcher Rapid Heavy",
+    "seconds": 35,
+  },
+  "tackle": null,
+  "timestamp": "2026-03-03T03:25:16Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.03 04:08:34 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 07",
+    "ship": "Exequror Navy Issue",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 06",
+    "ship": "Rapier",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.03 04:08:34 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Exequror Navy Issue </font size></color>  <color="0xffCCFF99"> Pilot 07 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Rapier </font size></color>  <color="0xffCCFF99"> Pilot 06 </color> ",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-03T04:08:34Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.03 04:11:18 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 07",
+    "ship": "Exequror Navy Issue",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 06",
+    "ship": "Rapier",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.03 04:11:18 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Exequror Navy Issue </font size></color>  <color="0xffCCFF99"> Pilot 07 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Rapier </font size></color>  <color="0xffCCFF99"> Pilot 06 </color> ",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-03T04:11:18Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.04 03:52:41 ] (combat) Pilot 10 misses you completely 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "miss_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 10",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.04 03:52:41 ] (combat) Pilot 10 misses you completely",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-04T03:52:41Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.04 03:59:22 ] (combat) Pilot 11 misses you completely 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "miss_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 11",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.04 03:59:22 ] (combat) Pilot 11 misses you completely",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-04T03:59:22Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.04 03:59:31 ] (combat) <color=0xff00ffff><b>679</b> <color=0x77ffffff> 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 679,
+  "deflected": null,
+  "kind": "damage_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 14",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": "hits",
+  "qualityText": "Hits",
+  "raw": "[ 2026.03.04 03:59:31 ] (combat) <color=0xff00ffff><b>679</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Pilot 14</b><font size=10><color=0x77ffffff> - Medium Vorton Projector II - Hits",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-04T03:59:31Z",
+  "weapon": "Medium Vorton Projector II",
+  "weaponClass": "turret",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.04 03:59:31 ] (combat) <color=0xff00ffff><b>802</b> <color=0x77ffffff> 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 802,
+  "deflected": null,
+  "kind": "damage_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 11",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": "hits",
+  "qualityText": "Hits",
+  "raw": "[ 2026.03.04 03:59:31 ] (combat) <color=0xff00ffff><b>802</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Pilot 11</b><font size=10><color=0x77ffffff> - Medium Vorton Projector II - Hits",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-04T03:59:31Z",
+  "weapon": "Medium Vorton Projector II",
+  "weaponClass": "turret",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.04 03:59:37 ] (bounty) [shaped] <N> <N> <X> to <X> bounty <X> (<X>) 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "bounty",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.04 03:59:37 ] (bounty) [shaped] <N> <N> <X> to <X> bounty <X> (<X>)",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-04T03:59:37Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.04 19:07:54 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 35",
+    "ship": null,
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 35",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.04 19:07:54 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>Pilot 35</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-04T19:07:54Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.04 19:07:55 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 17",
+    "ship": null,
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 17",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.04 19:07:55 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>Pilot 17</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-04T19:07:55Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.06 00:00:51 ] (None) [shaped] <X> <N> is <X> you to a <X>. 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "None",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.06 00:00:51 ] (None) [shaped] <X> <N> is <X> you to a <X>.",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-06T00:00:51Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.06 05:33:11 ] (combat) <color=0xffe57f7f><b>400 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 400,
+  "deflected": null,
+  "kind": "neut_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Drone Energy Neutralizer Sentry III",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.06 05:33:11 ] (combat) <color=0xffe57f7f><b>400 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff>Drone Energy Neutralizer Sentry III</b><color=0x77ffffff><font size=10> - Drone Energy Neutralizer Sentry III</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-06T05:33:11Z",
+  "weapon": "Drone Energy Neutralizer Sentry III",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.06 05:33:21 ] (combat) <color=0xffe57f7f><b>400 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 400,
+  "deflected": null,
+  "kind": "neut_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Drone Energy Neutralizer Sentry III",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.06 05:33:21 ] (combat) <color=0xffe57f7f><b>400 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff>Drone Energy Neutralizer Sentry III</b><color=0x77ffffff><font size=10> - Drone Energy Neutralizer Sentry III</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-06T05:33:21Z",
+  "weapon": "Drone Energy Neutralizer Sentry III",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.06 09:39:31 ] (combat) Your group of Heavy Ion Blaster II misses Pilot 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "miss_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 15",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.06 09:39:31 ] (combat) Your group of Heavy Ion Blaster II misses Pilot 15 completely - Heavy Ion Blaster II",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-06T09:39:31Z",
+  "weapon": "Heavy Ion Blaster II",
+  "weaponClass": "turret",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.06 09:39:36 ] (combat) Your group of Heavy Ion Blaster II misses Pilot 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "miss_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 15",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.06 09:39:36 ] (combat) Your group of Heavy Ion Blaster II misses Pilot 15 completely - Heavy Ion Blaster II",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-06T09:39:36Z",
+  "weapon": "Heavy Ion Blaster II",
+  "weaponClass": "turret",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.06 22:04:34 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 70",
+    "ship": "Cynabal",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 71",
+    "ship": "Caracal Navy Issue",
+    "ticker": "TK06",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.06 22:04:34 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Cynabal </font size></color>  <color="0xffCCFF99"> Pilot 70 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Caracal Navy Issue </font size></color>  <color="0xffCCFF99"> Pilot 71 </color>  <color="0xff33FF99">(TK06) </color>",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-06T22:04:34Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.06 22:04:34 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  2`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 69",
+    "ship": "Hawk",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 71",
+    "ship": "Caracal Navy Issue",
+    "ticker": "TK06",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.06 22:04:34 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Hawk </font size></color>  <color="0xffCCFF99"> Pilot 69 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Caracal Navy Issue </font size></color>  <color="0xffCCFF99"> Pilot 71 </color>  <color="0xff33FF99">(TK06) </color>",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-06T22:04:34Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.07 04:47:48 ] (combat) <color=0xffe57f7f><b>234 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 234,
+  "deflected": null,
+  "kind": "neut_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 76",
+    "ship": "Astrahus",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.07 04:47:48 ] (combat) <color=0xffe57f7f><b>234 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Astrahus </font size></color>  <color="0xffCCFF99"> Pilot 76 </color> </b><color=0x77ffffff><font size=10> - Standup Energy Neutralization Burst Projector</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-03-07T04:47:48Z",
+  "weapon": "Standup Energy Neutralization Burst Projector",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.10 22:57:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 78",
+    "ship": "Osprey Navy Issue",
+    "ticker": "TK07",
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 79",
+    "ship": "Wolf",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.10 22:57:00 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Osprey Navy Issue </font size></color>  <color="0xffCCFF99"> Pilot 78 </color>  <color="0xff33FF99">(TK07) </color></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Wolf </font size></color>  <color="0xffCCFF99"> Pilot 79 </color> ",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-10T22:57:00Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.03.10 22:58:51 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 78",
+    "ship": "Osprey Navy Issue",
+    "ticker": "TK07",
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 79",
+    "ship": "Wolf",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.03.10 22:58:51 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Osprey Navy Issue </font size></color>  <color="0xffCCFF99"> Pilot 78 </color>  <color="0xff33FF99">(TK07) </color></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Wolf </font size></color>  <color="0xffCCFF99"> Pilot 79 </color> ",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-03-10T22:58:51Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.04.09 23:40:02 ] (mining) [shaped] You <X> <N> units of <X> 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": "mining",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.04.09 23:40:02 ] (mining) [shaped] You <X> <N> units of <X>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-04-09T23:40:02Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.04.09 23:47:34 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b 1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 72",
+    "ship": "Vedmak",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 89",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.04.09 23:47:34 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Vedmak </font size></color>  <color="0xffCCFF99"> Pilot 72 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>Pilot 89",
+  "reload": null,
+  "tackle": "disruption",
+  "timestamp": "2026-04-09T23:47:34Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.04.17 03:03:13 ] (combat) <color=0xffccff66><b>552</b><color=0x77ffffff>< 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 552,
+  "deflected": null,
+  "kind": "repair_received",
+  "layer": "shield",
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 113",
+    "ship": "Scythe",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.04.17 03:03:13 ] (combat) <color=0xffccff66><b>552</b><color=0x77ffffff><font size=10> remote shield boosted by </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Scythe </font size></color>  <color="0xffCCFF99"> Pilot 113 </color> </b><color=0x77ffffff><font size=10> - Medium Remote Shield Booster II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-04-17T03:03:13Z",
+  "weapon": "Medium Remote Shield Booster II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.04.17 03:03:15 ] (combat) <color=0xffccff66><b>552</b><color=0x77ffffff>< 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 552,
+  "deflected": null,
+  "kind": "repair_received",
+  "layer": "shield",
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 113",
+    "ship": "Scythe",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.04.17 03:03:15 ] (combat) <color=0xffccff66><b>552</b><color=0x77ffffff><font size=10> remote shield boosted by </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Scythe </font size></color>  <color="0xffCCFF99"> Pilot 113 </color> </b><color=0x77ffffff><font size=10> - Medium Remote Shield Booster II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-04-17T03:03:15Z",
+  "weapon": "Medium Remote Shield Booster II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.04.29 03:30:27 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 148",
+    "ship": "Omen",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.04.29 03:30:27 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>you</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Omen </font size></color>  <color="0xffCCFF99"> Pilot 148 </color> ",
+  "reload": null,
+  "tackle": "disruption",
+  "timestamp": "2026-04-29T03:30:27Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.04.29 03:30:48 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 148",
+    "ship": "Capsule",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.04.29 03:30:48 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b>you</b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color="0xffBA80E2">  Capsule </font size></color>  <color="0xffCCFF99"> Pilot 148 </color> ",
+  "reload": null,
+  "tackle": "disruption",
+  "timestamp": "2026-04-29T03:30:48Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.05.04 22:01:21 ] (combat) <color=0xffe57f7f><b>255 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 255,
+  "deflected": null,
+  "kind": "neut_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 152",
+    "ship": "Machariel",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.05.04 22:01:21 ] (combat) <color=0xffe57f7f><b>255 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Machariel </font size></color>  <color="0xffCCFF99"> Pilot 152 </color> </b><color=0x77ffffff><font size=10> - Dark Blood Heavy Energy Neutralizer</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-05-04T22:01:21Z",
+  "weapon": "Dark Blood Heavy Energy Neutralizer",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.05.04 22:01:25 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b 1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 150",
+    "ship": "Khizriel",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 150",
+    "ship": "Khizriel",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.05.04 22:01:25 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Khizriel </font size></color>  <color="0xffCCFF99"> Pilot 150 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>you!",
+  "reload": null,
+  "tackle": "disruption",
+  "timestamp": "2026-05-04T22:01:25Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.05.04 22:05:46 ] (combat) <color=0xff7fffff><b>+9 GJ</b><color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 9,
+  "deflected": null,
+  "kind": "nos_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 152",
+    "ship": "Machariel",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.05.04 22:05:46 ] (combat) <color=0xff7fffff><b>+9 GJ</b><color=0x77ffffff><font size=10> energy drained from </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Machariel </font size></color>  <color="0xffCCFF99"> Pilot 152 </color> </b><color=0x77ffffff><font size=10> - Small Energy Nosferatu II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-05-04T22:05:46Z",
+  "weapon": "Small Energy Nosferatu II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.05.04 22:05:48 ] (combat) <color=0xff7fffff><b>+10 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 10,
+  "deflected": null,
+  "kind": "nos_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 152",
+    "ship": "Machariel",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.05.04 22:05:48 ] (combat) <color=0xff7fffff><b>+10 GJ</b><color=0x77ffffff><font size=10> energy drained from </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Machariel </font size></color>  <color="0xffCCFF99"> Pilot 152 </color> </b><color=0x77ffffff><font size=10> - Small Energy Nosferatu II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-05-04T22:05:48Z",
+  "weapon": "Small Energy Nosferatu II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.05.14 21:53:30 ] (combat) <color=0xffe57f7f><b>-8 GJ</b><color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 8,
+  "deflected": null,
+  "kind": "nos_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 210",
+    "ship": "Cenotaph",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.05.14 21:53:30 ] (combat) <color=0xffe57f7f><b>-8 GJ</b><color=0x77ffffff><font size=10> energy drained to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Cenotaph </font size></color>  <color="0xffCCFF99"> Pilot 210 </color> </b><color=0x77ffffff><font size=10> - Small Energy Nosferatu II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-05-14T21:53:30Z",
+  "weapon": "Small Energy Nosferatu II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.05.14 21:53:33 ] (combat) <color=0xffe57f7f><b>-8 GJ</b><color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 8,
+  "deflected": null,
+  "kind": "nos_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 210",
+    "ship": "Cenotaph",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.05.14 21:53:33 ] (combat) <color=0xffe57f7f><b>-8 GJ</b><color=0x77ffffff><font size=10> energy drained to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Cenotaph </font size></color>  <color="0xffCCFF99"> Pilot 210 </color> </b><color=0x77ffffff><font size=10> - Small Energy Nosferatu II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-05-14T21:53:33Z",
+  "weapon": "Small Energy Nosferatu II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.05.14 21:53:35 ] (combat) <color=0xffccff66><b>0</b><color=0x77ffffff><fo 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 0,
+  "deflected": null,
+  "kind": "repair_given",
+  "layer": "armor",
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 217",
+    "ship": "Loki",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.05.14 21:53:35 ] (combat) <color=0xffccff66><b>0</b><color=0x77ffffff><font size=10> remote armor repaired to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Loki </font size></color>  <color="0xffCCFF99"> Pilot 217 </color> </b><color=0x77ffffff><font size=10> - Large I-ax Enduring Remote Armor Repairer</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-05-14T21:53:35Z",
+  "weapon": "Large I-ax Enduring Remote Armor Repairer",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.06.30 18:39:12 ] (combat) <color=0xff00ffff><b>1586</b> <color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": "Mjolnir Fury Heavy Missile",
+  "ammoSource": "weapon",
+  "amount": 1586,
+  "deflected": 1586,
+  "kind": "damage_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 277",
+    "ship": "Raitaru",
+    "ticker": "TK38",
+  },
+  "quality": "hits",
+  "qualityText": "Hits",
+  "raw": "[ 2026.06.30 18:39:12 ] (combat) <color=0xff00ffff><b>1586</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Pilot 277[TK38](Raitaru)</b><font size=10><color=0x77ffffff> - Mjolnir Fury Heavy Missile - Hits - Hits (<b>1586</b> deflected)",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-06-30T18:39:12Z",
+  "weapon": "Mjolnir Fury Heavy Missile",
+  "weaponClass": "missile",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.06.30 18:39:15 ] (combat) <color=0xff00ffff><b>1586</b> <color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": "Mjolnir Fury Heavy Missile",
+  "ammoSource": "weapon",
+  "amount": 1586,
+  "deflected": 1586,
+  "kind": "damage_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 277",
+    "ship": "Raitaru",
+    "ticker": "TK38",
+  },
+  "quality": "hits",
+  "qualityText": "Hits",
+  "raw": "[ 2026.06.30 18:39:15 ] (combat) <color=0xff00ffff><b>1586</b> <color=0x77ffffff><font size=10>to</font> <b><color=0xffffffff>Pilot 277[TK38](Raitaru)</b><font size=10><color=0x77ffffff> - Mjolnir Fury Heavy Missile - Hits - Hits (<b>1586</b> deflected)",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-06-30T18:39:15Z",
+  "weapon": "Mjolnir Fury Heavy Missile",
+  "weaponClass": "missile",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.07.23 00:40:25 ] (combat) <color=0xffe57f7f><b>61 GJ</b><color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 61,
+  "deflected": null,
+  "kind": "neut_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 300",
+    "ship": "Sentinel",
+    "ticker": "TK43",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.07.23 00:40:25 ] (combat) <color=0xffe57f7f><b>61 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Sentinel </font size></color>  <color="0xffCCFF99"> Pilot 300 </color>  <color="0xff33FF99">(TK43) </color></b><color=0x77ffffff><font size=10> - Small Energy Neutralizer II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-07-23T00:40:25Z",
+  "weapon": "Small Energy Neutralizer II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.07.23 00:40:26 ] (combat) <color=0xffe57f7f><b>61 GJ</b><color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 61,
+  "deflected": null,
+  "kind": "neut_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 300",
+    "ship": "Sentinel",
+    "ticker": "TK43",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.07.23 00:40:26 ] (combat) <color=0xffe57f7f><b>61 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Sentinel </font size></color>  <color="0xffCCFF99"> Pilot 300 </color>  <color="0xff33FF99">(TK43) </color></b><color=0x77ffffff><font size=10> - Small Energy Neutralizer II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-07-23T00:40:26Z",
+  "weapon": "Small Energy Neutralizer II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.07.23 00:40:28 ] (combat) <color=0xffe57f7f><b>-10 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 10,
+  "deflected": null,
+  "kind": "nos_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 300",
+    "ship": "Sentinel",
+    "ticker": "TK43",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.07.23 00:40:28 ] (combat) <color=0xffe57f7f><b>-10 GJ</b><color=0x77ffffff><font size=10> energy drained to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Sentinel </font size></color>  <color="0xffCCFF99"> Pilot 300 </color>  <color="0xff33FF99">(TK43) </color></b><color=0x77ffffff><font size=10> - Small Knave Scoped Energy Nosferatu</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-07-23T00:40:28Z",
+  "weapon": "Small Knave Scoped Energy Nosferatu",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.07.23 00:40:31 ] (combat) <color=0xffe57f7f><b>-9 GJ</b><color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 9,
+  "deflected": null,
+  "kind": "nos_taken",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 300",
+    "ship": "Sentinel",
+    "ticker": "TK43",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.07.23 00:40:31 ] (combat) <color=0xffe57f7f><b>-9 GJ</b><color=0x77ffffff><font size=10> energy drained to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Sentinel </font size></color>  <color="0xffCCFF99"> Pilot 300 </color>  <color="0xff33FF99">(TK43) </color></b><color=0x77ffffff><font size=10> - Small Knave Scoped Energy Nosferatu</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-07-23T00:40:31Z",
+  "weapon": "Small Knave Scoped Energy Nosferatu",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.07.30 02:25:03 ] (combat) <color=0xff7fffff><b>317 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 317,
+  "deflected": null,
+  "kind": "neut_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 96",
+    "ship": "Sabre",
+    "ticker": "TK46",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.07.30 02:25:03 ] (combat) <color=0xff7fffff><b>317 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Sabre </font size></color>  <color="0xffCCFF99"> Pilot 96 </color>  <color="0xff33FF99">(TK46) </color></b><color=0x77ffffff><font size=10> - Heavy Gremlin Compact Energy Neutralizer</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-07-30T02:25:03Z",
+  "weapon": "Heavy Gremlin Compact Energy Neutralizer",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.07.30 02:25:04 ] (combat) <color=0xff7fffff><b>0 GJ</b><color=0x77ffffff> 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 0,
+  "deflected": null,
+  "kind": "neut_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 96",
+    "ship": "Sabre",
+    "ticker": "TK46",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.07.30 02:25:04 ] (combat) <color=0xff7fffff><b>0 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Sabre </font size></color>  <color="0xffCCFF99"> Pilot 96 </color>  <color="0xff33FF99">(TK46) </color></b><color=0x77ffffff><font size=10> - Heavy Gremlin Compact Energy Neutralizer</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-07-30T02:25:04Z",
+  "weapon": "Heavy Gremlin Compact Energy Neutralizer",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.07.30 02:52:44 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b>  1`] = `
+{
+  "actor": {
+    "alliance": null,
+    "name": "Pilot 306",
+    "ship": "Stiletto",
+    "ticker": null,
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 319",
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.07.30 02:52:44 ] (combat) <color=0xffffffff><b>Warp scramble attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color="0xffBA80E2">  Stiletto </font size></color>  <color="0xffCCFF99"> Pilot 306 </color> </b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font>Pilot 319",
+  "reload": null,
+  "tackle": "scramble",
+  "timestamp": "2026-07-30T02:52:44Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.08.13 02:02:14 ] (combat) <color=0xff7fffff><b>381 GJ</b><color=0x77fffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 381,
+  "deflected": null,
+  "kind": "neut_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 348",
+    "ship": "Devoter",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.08.13 02:02:14 ] (combat) <color=0xff7fffff><b>381 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Devoter </font size></color>  <color="0xffCCFF99"> Pilot 348 </color> </b><color=0x77ffffff><font size=10> - Heavy Gremlin Compact Energy Neutralizer</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-08-13T02:02:14Z",
+  "weapon": "Heavy Gremlin Compact Energy Neutralizer",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.08.13 02:02:38 ] (combat) <color=0xff7fffff><b>41 GJ</b><color=0x77ffffff 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 41,
+  "deflected": null,
+  "kind": "neut_dealt",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 348",
+    "ship": "Devoter",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.08.13 02:02:38 ] (combat) <color=0xff7fffff><b>41 GJ</b><color=0x77ffffff><font size=10> energy neutralized </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Devoter </font size></color>  <color="0xffCCFF99"> Pilot 348 </color> </b><color=0x77ffffff><font size=10> - Heavy Gremlin Compact Energy Neutralizer</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-08-13T02:02:38Z",
+  "weapon": "Heavy Gremlin Compact Energy Neutralizer",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.08.27 03:26:58 ] (combat) <color=0xffccff66><b>311</b><color=0x77ffffff>< 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 311,
+  "deflected": null,
+  "kind": "cap_transfer_received",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 70",
+    "ship": "Basilisk",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.08.27 03:26:58 ] (combat) <color=0xffccff66><b>311</b><color=0x77ffffff><font size=10> remote capacitor transmitted by </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Basilisk </font size></color>  <color="0xffCCFF99"> Pilot 70 </color> </b><color=0x77ffffff><font size=10> - Large Inductive Compact Remote Capacitor Transmitter</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-08-27T03:26:58Z",
+  "weapon": "Large Inductive Compact Remote Capacitor Transmitter",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.08.27 03:27:02 ] (combat) <color=0xffccff66><b>44</b><color=0x77ffffff><f 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 44,
+  "deflected": null,
+  "kind": "cap_transfer_received",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 69",
+    "ship": "Basilisk",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.08.27 03:27:02 ] (combat) <color=0xffccff66><b>44</b><color=0x77ffffff><font size=10> remote capacitor transmitted by </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Basilisk </font size></color>  <color="0xffCCFF99"> Pilot 69 </color> </b><color=0x77ffffff><font size=10> - Large Inductive Compact Remote Capacitor Transmitter</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-08-27T03:27:02Z",
+  "weapon": "Large Inductive Compact Remote Capacitor Transmitter",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.08.27 03:27:11 ] (combat) <color=0xffccff66><b>311</b><color=0x77ffffff>< 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 311,
+  "deflected": null,
+  "kind": "cap_transfer_given",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 70",
+    "ship": "Basilisk",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.08.27 03:27:11 ] (combat) <color=0xffccff66><b>311</b><color=0x77ffffff><font size=10> remote capacitor transmitted to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Basilisk </font size></color>  <color="0xffCCFF99"> Pilot 70 </color> </b><color=0x77ffffff><font size=10> - Large Inductive Compact Remote Capacitor Transmitter</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-08-27T03:27:11Z",
+  "weapon": "Large Inductive Compact Remote Capacitor Transmitter",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.08.27 03:27:11 ] (combat) <color=0xffccff66><b>336</b><color=0x77ffffff>< 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 336,
+  "deflected": null,
+  "kind": "repair_given",
+  "layer": "shield",
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 385",
+    "ship": "Ansiblex Jump Bridge",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.08.27 03:27:11 ] (combat) <color=0xffccff66><b>336</b><color=0x77ffffff><font size=10> remote shield boosted to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Ansiblex Jump Bridge </font size></color>  <color="0xffCCFF99"> Pilot 385 </color> </b><color=0x77ffffff><font size=10> - Medium Remote Shield Booster II</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-08-27T03:27:11Z",
+  "weapon": "Medium Remote Shield Booster II",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.08.27 03:27:13 ] (combat) <color=0xffccff66><b>311</b><color=0x77ffffff>< 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 311,
+  "deflected": null,
+  "kind": "cap_transfer_given",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 69",
+    "ship": "Basilisk",
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.08.27 03:27:13 ] (combat) <color=0xffccff66><b>311</b><color=0x77ffffff><font size=10> remote capacitor transmitted to </font><b><color=0xffffffff><font size=12><color="0xffBA80E2">  Basilisk </font size></color>  <color="0xffCCFF99"> Pilot 69 </color> </b><color=0x77ffffff><font size=10> - Large Inductive Compact Remote Capacitor Transmitter</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-08-27T03:27:13Z",
+  "weapon": "Large Inductive Compact Remote Capacitor Transmitter",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.12.04 11:16:28 ] (combat) <color=0xffccff66><b>0</b><color=0x77ffffff><fo 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 0,
+  "deflected": null,
+  "kind": "cap_transfer_received",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.12.04 11:16:28 ] (combat) <color=0xffccff66><b>0</b><color=0x77ffffff><font size=10> remote capacitor transmitted by </font><b><color=0xffffffff></b><color=0x77ffffff><font size=10> - Large Inductive Compact Remote Capacitor Transmitter</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-12-04T11:16:28Z",
+  "weapon": "Large Inductive Compact Remote Capacitor Transmitter",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.12.04 11:16:28 ] (combat) <color=0xffccff66><b>12</b><color=0x77ffffff><f 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": 12,
+  "deflected": null,
+  "kind": "cap_transfer_received",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.12.04 11:16:28 ] (combat) <color=0xffccff66><b>12</b><color=0x77ffffff><font size=10> remote capacitor transmitted by </font><b><color=0xffffffff></b><color=0x77ffffff><font size=10> - Large Inductive Compact Remote Capacitor Transmitter</font>",
+  "reload": null,
+  "tackle": null,
+  "timestamp": "2026-12-04T11:16:28Z",
+  "weapon": "Large Inductive Compact Remote Capacitor Transmitter",
+  "weaponClass": "other",
+}
+`;
+
+exports[`fixture: every real layout > [ 2026.12.19 01:32:53 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b 1`] = `
+{
+  "actor": {
+    "alliance": "TK77",
+    "name": "Pilot 497",
+    "ship": "Retribution",
+    "ticker": "TK76",
+  },
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "tackle_seen",
+  "layer": null,
+  "lineType": "combat",
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": "Pilot 496",
+    "ship": "Cyclone",
+    "ticker": "TK75",
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[ 2026.12.19 01:32:53 ] (combat) <color=0xffffffff><b>Warp disruption attempt</b> <color=0x77ffffff><font size=10>from</font> <color=0xffffffff><b><font size=12><color=0xFFFFFFFF><b>Retribution</b></color></font><font size=12><color=0xFFFFE900> [TK76]</color></font><font size=11> [TK77]</font> <font size=11>[Pilot 497] -</font></b> <color=0x77ffffff><font size=10>to <b><color=0xffffffff></font><font size=12><color=0xFFFFFFFF><b>Cyclone</b></color></font><font size=11> [TK75]</font> <font size=11>[Pilot 496] -</font>",
+  "reload": null,
+  "tackle": "disruption",
+  "timestamp": "2026-12-19T01:32:53Z",
+  "weapon": null,
+  "weaponClass": null,
+}
+`;
+
+exports[`fixture: every real layout > [shaped] [ <N> <X> ] (<X>) You are about to accept the following contract: <X> < 1`] = `
+{
+  "actor": null,
+  "ammo": null,
+  "ammoSource": "unknown",
+  "amount": null,
+  "deflected": null,
+  "kind": "unknown",
+  "layer": null,
+  "lineType": null,
+  "location": null,
+  "party": {
+    "alliance": null,
+    "name": null,
+    "ship": null,
+    "ticker": null,
+  },
+  "quality": null,
+  "qualityText": null,
+  "raw": "[shaped] [ <N> <X> ] (<X>) You are about to accept the following contract: <X> <N>.",
+  "reload": null,
+  "tackle": null,
+  "timestamp": null,
+  "weapon": null,
+  "weaponClass": null,
+}
+`;

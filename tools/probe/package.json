@@ -1,0 +1,14 @@
+{
+  "name": "@td-warfare/probe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phase 0: read-only inspection of EVE Gamelogs. Sends nothing over the network.",
+  "dependencies": {
+    "@td-warfare/log-parser": "*"
+  },
+  "scripts": {
+    "probe": "node --experimental-strip-types --no-warnings=ExperimentalWarning src/probe.ts",
+    "sample": "node --experimental-strip-types --no-warnings=ExperimentalWarning src/sample.ts"
+  }
+}

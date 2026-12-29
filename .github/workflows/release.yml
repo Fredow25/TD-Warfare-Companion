@@ -1,0 +1,78 @@
+# Push a tag like v0.2.0 → tests, a signed-for-updates Windows build, and a DRAFT GitHub
+# release with the installer and latest.json. You publish the draft by hand; installed
+# copies only see an update once it is published.
+#
+# Repository settings needed (see docs/release.md):
+#   secrets.TAURI_SIGNING_PRIVATE_KEY            your updater private key (you generate it)
+#   secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD   its password
+#   vars.TDW_UPDATER_PUBKEY                      the matching public key
+#   vars.TDW_SERVER_URL                          https://… of the TD Warfare server
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # create the draft release
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+
+      - name: Check the tag matches the app version
+        shell: bash
+        run: |
+          v=$(node -p "require('./apps/companion/src-tauri/tauri.conf.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match version $v in tauri.conf.json"; exit 1; }
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Engine tests
+        working-directory: apps/companion/src-tauri
+        run: cargo test -p capture
+
+      - name: Release config (updater key and feed)
+        shell: bash
+        env:
+          PUBKEY: ${{ vars.TDW_UPDATER_PUBKEY }}
+          SERVER: ${{ vars.TDW_SERVER_URL }}
+        run: |
+          [ -n "$PUBKEY" ] || { echo "Set the TDW_UPDATER_PUBKEY repository variable"; exit 1; }
+          case "$SERVER" in https://*) ;; *) echo "Set TDW_SERVER_URL to an https:// URL"; exit 1;; esac
+          node -e "
+            const fs = require('fs');
+            fs.writeFileSync('apps/companion/src-tauri/tauri.release.conf.json', JSON.stringify({
+              bundle: { createUpdaterArtifacts: true },
+              plugins: { updater: {
+                pubkey: process.env.PUBKEY,
+                endpoints: ['https://github.com/' + process.env.GITHUB_REPOSITORY + '/releases/latest/download/latest.json'],
+              } },
+            }, null, 2));"
+
+      - name: Build and draft the release
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          TDW_SERVER_URL: ${{ vars.TDW_SERVER_URL }}
+          # Code signing (optional): see docs/release.md, "Windows code signing".
+        with:
+          projectPath: apps/companion
+          tauriScript: npx tauri
+          args: --config src-tauri/tauri.release.conf.json
+          tagName: ${{ github.ref_name }}
+          releaseName: TD WARFARE Companion ${{ github.ref_name }}
+          releaseBody: See PILOTS.md for what the companion reads and sends.
+          releaseDraft: true
+          prerelease: false

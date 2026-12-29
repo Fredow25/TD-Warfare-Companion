@@ -1,0 +1,6 @@
+------------------------------------------------------------
+  Gamelog
+  Listener: Test Pilot Bravo
+  Session Started: 2026.01.01 12:01:00
+------------------------------------------------------------
+[ 2026.01.01 12:02:00 ] (combat) <color=0xffcc0000><b>412</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Test Pilot Alpha[TSTA](Drake)</b><font size=10><color=0x77ffffff> - Scourge Heavy Missile - Hits

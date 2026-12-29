@@ -1,0 +1,9 @@
+{
+  "name": "@td-warfare/contract",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zod schemas and types for the TD Warfare companion API.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "zod": "^4.6.7" }
+}
