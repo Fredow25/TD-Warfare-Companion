@@ -15,6 +15,7 @@ const en = {
     signIn: {
       heading: 'Sign in with EVE',
       body: 'Sign in through EVE Online in your browser. Your EVE password and EVE tokens never reach this app.',
+      location: 'EVE also asks to let TD Warfare read your character’s current location. While a battle report is live, the server uses it to tell the app which system you’re in when your log hasn’t said yet. You can untick it at EVE: the app then asks you instead.',
       button: 'Sign in with EVE',
       waiting: 'Waiting for your browser…',
       linked: 'Linked characters',
@@ -69,6 +70,7 @@ const en = {
     chooseFolder: 'Choose folder',
     question: (name: string, title: string) => `Is ${name} in the fight “${title}”?`,
     questionHint: 'The companion doesn’t know this character’s system yet. Nothing is sent until you answer.',
+    questionHintNoLocation: 'The companion doesn’t know this character’s system yet. Nothing is sent until you answer. Sign in again with this character and allow location at EVE, and the app won’t need to ask.',
     yes: 'Yes, share',
     no: 'No',
   },
@@ -90,6 +92,8 @@ const en = {
     footnote: 'Only combat and reload lines leave this PC. Chat logs are never opened.',
     unknown: (id: number) => `Character ${id}`,
     switchLabel: (name: string) => `Share ${name}`,
+    fromEve: 'from EVE',
+    locationOff: 'Location off · sign in again to allow it',
     playing: 'Playing now',
     state: {
       not_linked: 'Not linked · sign in with this character to share',

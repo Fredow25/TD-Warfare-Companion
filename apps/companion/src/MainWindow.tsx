@@ -40,6 +40,7 @@ export function MainWindow({ snap, run, feed, totals, points, fightTitle, fightL
   const warn = notices(totals);
   const signedOut = snap.connectivity === 'signed_out';
   const names = new Map(snap.characters.map(c => [c.character_id, c.name]));
+  const locating = new Set(snap.characters.filter(c => c.location_shared).map(c => c.character_id));
 
   return (
     <>
@@ -65,7 +66,7 @@ export function MainWindow({ snap, run, feed, totals, points, fightTitle, fightL
       <div className="notices">
         {snap.questions.map(q => (
           <div className="notice question" key={q.report_id + q.session_id} role="alert">
-            <p><strong>{t.band.question(q.character_name ?? names.get(q.character_id) ?? t.characters.unknown(q.character_id), q.report_title)}</strong><br /><span className="secondary">{t.band.questionHint}</span></p>
+            <p><strong>{t.band.question(q.character_name ?? names.get(q.character_id) ?? t.characters.unknown(q.character_id), q.report_title)}</strong><br /><span className="secondary">{locating.has(q.character_id) ? t.band.questionHint : t.band.questionHintNoLocation}</span></p>
             <div className="actions">
               <button className="btn primary" onClick={() => run(api.answer(q.report_id, q.session_id, true))}>{t.band.yes}</button>
               <button className="btn" onClick={() => run(api.answer(q.report_id, q.session_id, false))}>{t.band.no}</button>
@@ -132,9 +133,10 @@ function CharacterRow({ c, run }: { c: Character; run: Run }) {
         <div className={`state ${cls}`}>
           <span className={`dot ${c.active ? 'live' : ''}`} aria-hidden="true" />
           {t.characters.state[c.state]}
-          {c.last_system && <> · {c.last_system}</>}
+          {c.last_system && <> · {c.last_system}{c.system_from_eve && <span className="secondary"> ({t.characters.fromEve})</span>}</>}
           {c.active && <span className="sr-only">, {t.characters.playing}</span>}
         </div>
+        {c.linked && !c.location_shared && <div className="state secondary">{t.characters.locationOff}</div>}
       </div>
       <Switch checked={c.linked && c.enabled} disabled={!c.linked} label={t.characters.switchLabel(name)} onChange={v => run(api.setCharacterEnabled(c.character_id, v))} />
     </li>

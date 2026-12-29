@@ -24,8 +24,15 @@ A line is queued only if **all** hold:
 5. it was not written while sharing was paused or the character was switched off
    (persisted intervals, so this holds across restarts and catch-up);
 6. the character's system at that point of the log is one of the report's systems.
-   If the system is not known yet, the engine asks "Is this character in the fight?" and
-   stops evaluating that session until the pilot answers (answer stored per session).
+   The log's own location lines decide. Before a session's first location line, in order:
+   the pilot's answer for that session, then the **ESI sighting** closest in time among those
+   taken between the session start and its first location line (`/status` `locations`,
+   stored in `sightings`). A jump or undock always writes a line, so until the first one the
+   pilot has not changed system (a pod death is the exception, hence "closest").
+   If nothing places the line, the engine asks "Is this character in the fight?" and stops
+   evaluating that session until the pilot answers (answer stored per session). A character
+   signed in with the location scope waits 90 s after the report appears for a first
+   sighting before it is asked.
 
 Location lines are read locally and never queued.
 

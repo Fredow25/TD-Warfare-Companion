@@ -90,6 +90,8 @@ export const LinkedCharacter = z.object({
   characterName: z.string().min(1).max(64),
   corporationTicker: z.string().nullable(),
   allianceTicker: z.string().nullable(),
+  /** Since 0.1.1 (optional in v1): signed in with the location scope. */
+  locationShared: z.boolean().optional(),
 });
 export const MeResponse = z.object({ deviceId: z.string(), characters: z.array(LinkedCharacter) });
 
@@ -102,11 +104,20 @@ export const ActiveReport = z.object({
   state: ReportState,
   url: z.url().optional(),               // "Open battle report"
 });
+/** Where ESI saw a character, and when (observedAt: when ESI produced the answer). */
+export const CharacterLocation = z.object({
+  characterId: CharacterId,
+  systemId: z.int().positive(),
+  name: z.string().min(1),
+  observedAt: isoUtc,
+});
 /** Live reports, plus reports closed in the last few minutes so the app sees them close. */
 export const StatusResponse = z.object({
   serverTime: isoUtc,
   pollAfterSeconds: z.int().min(1).max(300),
   reports: z.array(ActiveReport),
+  /** Since 0.1.1 (optional in v1): this device's characters' current system, from ESI, while a report is live. */
+  locations: z.array(CharacterLocation).optional(),
 });
 
 // ---------- lines ----------
@@ -144,6 +155,7 @@ export type MeResponse = z.infer<typeof MeResponse>;
 export type ReportState = z.infer<typeof ReportState>;
 export type ActiveReport = z.infer<typeof ActiveReport>;
 export type StatusResponse = z.infer<typeof StatusResponse>;
+export type CharacterLocation = z.infer<typeof CharacterLocation>;
 export type RawLine = z.infer<typeof RawLine>;
 export type LinesRequest = z.infer<typeof LinesRequest>;
 export type LinesResponse = z.infer<typeof LinesResponse>;

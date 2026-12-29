@@ -33,12 +33,14 @@ export class Store {
   lines = new Map<string, StoredLine>();        // key: reportId|sessionId|offset
   faults: Fault[] = [];
   offlineUntil = 0;                             // ms epoch; Infinity = until /mock/online
+  /** Where "ESI" sees a character (set with /mock/location). A character with one counts as locationShared. */
+  locations = new Map<number, { systemId: number; name: string; observedAt: string }>();
 
   constructor(characters: MockCharacter[] = DEFAULT_CHARACTERS) { this.characters = characters; }
 
   reset() {
     this.flows.clear(); this.devices.clear(); this.reports.clear(); this.lines.clear();
-    this.faults = []; this.offlineUntil = 0;
+    this.faults = []; this.offlineUntil = 0; this.locations.clear();
   }
 
   newReportId(): string {

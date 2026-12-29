@@ -4,7 +4,7 @@ import type { SentLine } from './tracker.ts';
 
 export type Connectivity = 'signed_out' | 'connecting' | 'online' | 'offline';
 export type CharacterState = 'not_linked' | 'off' | 'idle' | 'sharing' | 'other_system' | 'waiting';
-export interface Character { character_id: number; name: string | null; linked: boolean; enabled: boolean; last_system: string | null; active: boolean; state: CharacterState }
+export interface Character { character_id: number; name: string | null; linked: boolean; enabled: boolean; last_system: string | null; system_from_eve: boolean; location_shared: boolean; active: boolean; state: CharacterState }
 export interface Report { report_id: string; title: string; systems: string[]; started_at: string; state: 'live' | 'closed'; url: string | null; consent: boolean | null }
 export interface Question { report_id: string; report_title: string; session_id: string; character_id: number; character_name: string | null }
 export interface Snapshot {

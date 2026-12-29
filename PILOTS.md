@@ -22,8 +22,10 @@ Only when **all** of these are true:
 1. your fleet has opened a TD Warfare battle report;
 2. you signed in with that character and its switch is on;
 3. sharing isn't paused;
-4. the character is in one of the report's systems. If the app doesn't know where the
-   character is, it asks you first and sends nothing until you answer.
+4. the character is in one of the report's systems. Your log says so when you jump or
+   undock. If it hasn't yet (you logged in in space), the app uses the system EVE reports
+   for you (see "Your location" below). If neither knows, it asks you first and sends
+   nothing until you answer.
 
 Then it sends **combat lines and reload lines**, exactly as EVE wrote them, from the start of
 the report until it closes. That includes the names, corporations and ships of the pilots you
@@ -35,8 +37,8 @@ and checks it against killmails.
 ## What it never touches
 
 - **Chat logs.** The Chatlogs folder is never opened.
-- **Where you are.** System lines are read on your PC to decide whether to share, and are
-  never sent.
+- **Where you are, from your log.** System lines are read on your PC to decide whether to
+  share, and are never sent.
 - **Anything else in your logs**: other notifications, mining, market or bounty lines.
 - **The EVE client.** No overlay, no screen reading, nothing that reads, changes or sends
   input to EVE.
@@ -44,6 +46,24 @@ and checks it against killmails.
   browser; the app only gets a TD Warfare device key, kept in Windows Credential Manager.
 - **No tracking.** The app sends no usage statistics. Besides sharing, it only asks
   GitHub whether a new version exists.
+
+## Your location, from EVE
+
+When you sign in, EVE asks whether TD Warfare may read your character's **current location**
+(scope `esi-location.read_location.v1`). You can untick it there; the app then asks you
+"Is this character in the fight?" instead.
+
+If you allow it:
+
+- TD Warfare's **server** keeps one EVE token for that character, encrypted. It never
+  reaches the app, and it is deleted when you sign out of the app on that PC.
+- **Only while a battle report is live**, and only while your companion is running, the
+  server asks EVE about every 30 seconds which system your character is in.
+- That system goes back **only to your own app**, which uses it for lines your log hasn't
+  placed yet. The server keeps it in memory for a few minutes and never stores it.
+- To withdraw it: sign in again with that character and untick location at EVE, sign out
+  of the app, or revoke "TD Warfare" on EVE's third-party applications page
+  (https://developers.eveonline.com/authorized-apps).
 
 ## Pausing
 

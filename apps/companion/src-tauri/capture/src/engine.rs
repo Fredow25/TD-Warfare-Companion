@@ -89,6 +89,10 @@ pub struct CharacterView {
     pub linked: bool,
     pub enabled: bool,
     pub last_system: Option<String>,
+    /// last_system came from EVE (ESI), not from the log.
+    pub system_from_eve: bool,
+    /// Signed in with the location scope.
+    pub location_shared: bool,
     pub active: bool,          // its log was written in the last 10 minutes
     pub state: CharacterState,
 }
@@ -131,6 +135,8 @@ struct Shared {
     seq: u64,
     sent_total: u64,
     unrecognized: u64,
+    /// When this engine first saw each live report (ms): with location from EVE, the question waits a little for a sighting.
+    report_seen_at: HashMap<String, i64>,
 }
 
 pub struct Engine {
@@ -164,7 +170,12 @@ CREATE TABLE IF NOT EXISTS pauses (id INTEGER PRIMARY KEY AUTOINCREMENT, charact
 CREATE TABLE IF NOT EXISTS answers (report_id TEXT NOT NULL, session_id TEXT NOT NULL, in_fight INTEGER NOT NULL, PRIMARY KEY (report_id, session_id));
 CREATE TABLE IF NOT EXISTS consent (report_id TEXT PRIMARY KEY, granted INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+-- Where EVE (ESI, via the server) saw a linked character, and when (unix seconds).
+CREATE TABLE IF NOT EXISTS sightings (character_id INTEGER NOT NULL, at INTEGER NOT NULL, system TEXT NOT NULL, PRIMARY KEY (character_id, at));
 "#;
+
+/// How long a live report waits for a first sighting before asking "Is X in the fight?".
+const SIGHTING_GRACE_MS: i64 = 90_000;
 
 struct Pause { character_id: Option<i64>, start_ms: i64, end_ms: Option<i64> }
 
@@ -188,6 +199,12 @@ impl Engine {
         let db = Connection::open(&cfg.db_path).map_err(|e| format!("queue database: {e}"))?;
         db.execute_batch("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000;").map_err(|e| e.to_string())?;
         db.execute_batch(SCHEMA).map_err(|e| e.to_string())?;
+        // 0.1.1: timestamp of a session's first location line. Files read by 0.1.0 that already
+        // found one get their start time, so a sighting is never used for them.
+        let has_col = db.prepare("SELECT 1 FROM pragma_table_info('files') WHERE name='first_loc_ts'").and_then(|mut s| s.exists([])).unwrap_or(false);
+        if !has_col {
+            db.execute_batch("ALTER TABLE files ADD COLUMN first_loc_ts INTEGER; UPDATE files SET first_loc_ts = file_started WHERE last_system IS NOT NULL;").map_err(|e| e.to_string())?;
+        }
         let signed_in = tokens.get().is_some();
         let e = Arc::new(Self {
             cfg, db: Mutex::new(db), api, tokens,
@@ -325,16 +342,16 @@ impl Engine {
                 let sid = logline::session_key(&name, &h);
                 let _ = db.execute("UPDATE files SET session_id=?, listener=? WHERE path=?", params![sid, h.listener, path]);
             }
-            let (mut last_ts, mut last_sys): (Option<i64>, Option<String>) = (None, None);
+            let (mut last_ts, mut last_sys, mut first_loc): (Option<i64>, Option<String>, Option<i64>) = (None, None, None);
             for l in &lines[skip..] {
                 if let Some(f) = logline::frame(&l.text) {
                     last_ts = Some(f.ts);
-                    if let Some(s) = logline::location(&f) { last_sys = Some(s); }
+                    if let Some(s) = logline::location(&f) { last_sys = Some(s); first_loc.get_or_insert(f.ts); }
                 }
             }
             let _ = db.execute(
-                "UPDATE files SET read_offset=?, last_ts=COALESCE(?, last_ts), last_system=COALESCE(?, last_system) WHERE path=?",
-                params![next as i64, last_ts, last_sys, path]);
+                "UPDATE files SET read_offset=?, last_ts=COALESCE(?, last_ts), last_system=COALESCE(?, last_system), first_loc_ts=COALESCE(first_loc_ts, ?) WHERE path=?",
+                params![next as i64, last_ts, last_sys, first_loc, path]);
         }
         backlog
     }
@@ -361,15 +378,17 @@ impl Engine {
             let systems: HashSet<String> = report.systems.iter().map(|s| s.name.to_lowercase()).collect();
             let (files, pauses, answers) = {
                 let db = self.db.lock().unwrap();
-                let mut st = db.prepare("SELECT path, character_id, session_id, read_offset FROM files WHERE session_id IS NOT NULL AND last_ts >= ?").unwrap();
-                let files: Vec<(String, i64, String, i64)> = st.query_map([started], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))).unwrap().flatten().collect();
+                let mut st = db.prepare("SELECT path, character_id, session_id, read_offset, file_started, first_loc_ts FROM files WHERE session_id IS NOT NULL AND last_ts >= ?").unwrap();
+                let files: Vec<(String, i64, String, i64, i64, Option<i64>)> = st.query_map([started], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?))).unwrap().flatten().collect();
                 let mut st = db.prepare("SELECT character_id, start_ms, end_ms FROM pauses").unwrap();
                 let pauses: Vec<Pause> = st.query_map([], |r| Ok(Pause { character_id: r.get(0)?, start_ms: r.get(1)?, end_ms: r.get(2)? })).unwrap().flatten().collect();
                 let mut st = db.prepare("SELECT session_id, in_fight FROM answers WHERE report_id=?").unwrap();
                 let answers: HashMap<String, bool> = st.query_map([&report.report_id], |r| Ok((r.get(0)?, r.get(1)?))).unwrap().flatten().collect();
                 (files, pauses, answers)
             };
-            for (path, cid, sid, read_offset) in files {
+            let waiting_for_sighting = |cid: i64| linked.get(&cid).map_or(false, |c| c.location_shared)
+                && self.shared.lock().unwrap().report_seen_at.get(&report.report_id).map_or(true, |&t| self.now() - t < SIGHTING_GRACE_MS);
+            for (path, cid, sid, read_offset, file_started, first_loc_ts) in files {
                 if !linked.contains_key(&cid) { continue; }        // never linked → never shared
                 if *budget == 0 { return true; }
                 let (mut offset, mut system): (i64, Option<String>) = self.db.lock().unwrap()
@@ -378,6 +397,10 @@ impl Engine {
                 if offset >= read_offset { continue; }
                 let want = ((read_offset - offset) as usize).min(*budget);
                 let Ok((lines, _)) = tail::read_lines(Path::new(&path), offset as u64, want) else { continue };
+                // Sightings that can place this session's lines before its first location line: a
+                // jump or undock always writes one, so until then the pilot has not changed system
+                // since the session started (a pod death can still move them; hence the closest one).
+                let seen: Vec<(i64, String)> = if system.is_none() { self.sightings_for(cid, file_started, first_loc_ts) } else { Vec::new() };
                 let mut queued: Vec<RawLine> = Vec::new();
                 let mut blocked = false;
                 let start_offset = offset;
@@ -389,10 +412,13 @@ impl Engine {
                         } else if logline::shareable(&f) && f.ts >= started && !paused_at(&pauses, cid, f.ts) {
                             let in_fight = match &system {
                                 Some(s) => Some(systems.contains(&s.to_lowercase())),
-                                None => answers.get(&sid).copied(),
+                                // The pilot's own answer first, then the sighting closest in time.
+                                None => answers.get(&sid).copied().or_else(|| {
+                                    seen.iter().min_by_key(|(at, _)| (at - f.ts).abs()).map(|(_, s)| systems.contains(&s.to_lowercase()))
+                                }),
                             };
                             match in_fight {
-                                None => { blocked = true; break; }       // ask; send nothing until answered
+                                None => { blocked = true; break; }       // ask (or wait for a sighting); send nothing until then
                                 Some(true) => {
                                     if l.text.len() <= MAX_RAW_LENGTH {
                                         queued.push(RawLine { offset: l.offset, timestamp: logline::iso(f.ts), raw: l.text.clone() });
@@ -405,7 +431,7 @@ impl Engine {
                     offset = l.end as i64;     // evaluated: never looked at again for this report
                 }
                 *budget = budget.saturating_sub((offset - start_offset).max(0) as usize);
-                if blocked {
+                if blocked && !waiting_for_sighting(cid) {
                     questions.push(Question { report_id: report.report_id.clone(), report_title: report.title.clone(), session_id: sid.clone(), character_id: cid, character_name: linked.get(&cid).map(|c| c.character_name.clone()) });
                 }
                 // Queue + scan position, atomically.
@@ -482,8 +508,11 @@ impl Engine {
                 let every = (st.poll_after_seconds.clamp(1, 60) * 1000) as i64;
                 let every = every.min(self.cfg.status_interval.as_millis() as i64);
                 let live: HashSet<String> = st.reports.iter().filter(|r| r.state == "live").map(|r| r.report_id.clone()).collect();
+                self.store_sightings(&st.locations);
                 {
                     let mut s = self.shared.lock().unwrap();
+                    for r in &live { s.report_seen_at.entry(r.clone()).or_insert(now); }
+                    s.report_seen_at.retain(|r, _| live.contains(r));
                     s.reports = st.reports;
                     s.status_every_ms = every;
                     s.next_status_at = now + every;
@@ -505,6 +534,26 @@ impl Engine {
                 self.shared.lock().unwrap().next_status_at = now + every;
             }
         }
+    }
+
+    /// Keep what the server says about this device's characters' systems (linked ones only).
+    fn store_sightings(&self, locations: &[crate::api::CharacterLocation]) {
+        let linked: HashSet<i64> = self.shared.lock().unwrap().linked.iter().map(|c| c.character_id).collect();
+        let horizon = self.now() / 1000 - self.cfg.track_window_secs;
+        let db = self.db.lock().unwrap();
+        for l in locations.iter().filter(|l| linked.contains(&l.character_id) && !l.name.is_empty()) {
+            if let Some(at) = parse_iso(&l.observed_at) {
+                let _ = db.execute("INSERT OR IGNORE INTO sightings(character_id, at, system) VALUES(?,?,?)", params![l.character_id, at, l.name]);
+            }
+        }
+        let _ = db.execute("DELETE FROM sightings WHERE at < ?", [horizon]);
+    }
+
+    /// Sightings of `cid` from the session start up to (not including) its first location line.
+    fn sightings_for(&self, cid: i64, session_start: i64, first_loc_ts: Option<i64>) -> Vec<(i64, String)> {
+        let db = self.db.lock().unwrap();
+        let mut st = db.prepare("SELECT at, system FROM sightings WHERE character_id=? AND at >= ? AND at < ? ORDER BY at").unwrap();
+        st.query_map(params![cid, session_start, first_loc_ts.unwrap_or(i64::MAX)], |r| Ok((r.get(0)?, r.get(1)?))).unwrap().flatten().collect()
     }
 
     fn expire_queue(&self) {
@@ -609,27 +658,38 @@ impl Engine {
     pub fn snapshot(&self) -> Snapshot {
         let now = self.now();
         let paused = self.is_paused();
-        let (files, off): (Vec<(i64, Option<String>, Option<String>, Option<i64>, String)>, HashSet<i64>) = {
+        let (files, off, seen): (Vec<(i64, Option<String>, Option<String>, Option<i64>, String)>, HashSet<i64>, HashMap<i64, String>) = {
             let db = self.db.lock().unwrap();
             let mut st = db.prepare("SELECT character_id, listener, last_system, last_ts, path FROM files ORDER BY file_started").unwrap();
             let f = st.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))).unwrap().flatten().collect();
             let mut st = db.prepare("SELECT character_id FROM pauses WHERE character_id IS NOT NULL AND end_ms IS NULL").unwrap();
             let o = st.query_map([], |r| r.get(0)).unwrap().flatten().collect();
-            (f, o)
+            // Latest sighting per character, if under 10 minutes old.
+            let mut st = db.prepare("SELECT character_id, system FROM sightings s WHERE at >= ? AND at = (SELECT MAX(at) FROM sightings WHERE character_id=s.character_id)").unwrap();
+            let seen = st.query_map([now / 1000 - 600], |r| Ok((r.get(0)?, r.get(1)?))).unwrap().flatten().collect();
+            (f, o, seen)
         };
         let s = self.shared.lock().unwrap();
         let live: Vec<&ActiveReport> = s.reports.iter().filter(|r| r.state == "live").collect();
         let mut by_char: HashMap<i64, CharacterView> = HashMap::new();
+        let mut newest_located: HashMap<i64, bool> = HashMap::new();     // newest log file has a location line
+        let blank = |cid: i64, linked: bool| CharacterView { character_id: cid, name: None, linked, enabled: true, last_system: None, system_from_eve: false, location_shared: false, active: false, state: CharacterState::Idle };
         for (cid, listener, sys, last_ts, _path) in files {
-            let v = by_char.entry(cid).or_insert(CharacterView { character_id: cid, name: None, linked: false, enabled: true, last_system: None, active: false, state: CharacterState::Idle });
+            let v = by_char.entry(cid).or_insert(blank(cid, false));
             if listener.is_some() { v.name = listener; }
+            newest_located.insert(cid, sys.is_some());
             if sys.is_some() { v.last_system = sys; }
             if last_ts.map_or(false, |t| t * 1000 >= now - 600_000) { v.active = true; }
         }
         for c in &s.linked {
-            let v = by_char.entry(c.character_id).or_insert(CharacterView { character_id: c.character_id, name: None, linked: true, enabled: true, last_system: None, active: false, state: CharacterState::Idle });
+            let v = by_char.entry(c.character_id).or_insert(blank(c.character_id, true));
             v.linked = true;
+            v.location_shared = c.location_shared;
             v.name = Some(c.character_name.clone());
+            // The log has not placed this session yet: show where EVE saw the character.
+            if !newest_located.get(&c.character_id).copied().unwrap_or(false) {
+                if let Some(sys) = seen.get(&c.character_id) { v.last_system = Some(sys.clone()); v.system_from_eve = true; }
+            }
         }
         let mut characters: Vec<CharacterView> = by_char.into_values().map(|mut v| {
             v.enabled = !off.contains(&v.character_id);

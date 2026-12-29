@@ -2,7 +2,7 @@
 //! "Done means" item of the brief or a sharing rule.
 
 use capture::api::*;
-use capture::engine::{Config, Engine, ShareMode};
+use capture::engine::{CharacterState, Config, Engine, ShareMode};
 use capture::logline::{iso, unix_seconds};
 use capture::token::{MemoryStore, TokenStore};
 use std::collections::BTreeMap;
@@ -26,6 +26,9 @@ struct FakeState {
     lose_next_response: bool,
     fail_lines_with: Option<u16>,
     batches: Vec<usize>,
+    /// Characters signed in with the location scope, and what ESI "saw".
+    location_shared: Vec<i64>,
+    locations: Vec<CharacterLocation>,
 }
 #[derive(Default, Clone)]
 struct Fake(Arc<Mutex<FakeState>>);
@@ -37,6 +40,10 @@ impl Fake {
             report_id: id.into(), title: format!("{id} fight"), started_at: iso(started_at), state: "live".into(), url: None,
             systems: systems.iter().enumerate().map(|(i, n)| ReportSystem { system_id: 30000000 + i as i64, name: n.to_string() }).collect(),
         });
+    }
+    fn share_location(&self, ids: &[i64]) { self.s().location_shared = ids.to_vec(); }
+    fn see(&self, cid: i64, system: &str, at: i64) {
+        self.s().locations.push(CharacterLocation { character_id: cid, system_id: 30009999, name: system.into(), observed_at: iso(at) });
     }
     fn close(&self, id: &str) { for r in self.s().reports.iter_mut().filter(|r| r.report_id == id) { r.state = "closed".into(); } }
     fn raws(&self) -> Vec<String> { self.s().stored.values().map(|(_, r)| r.clone()).collect() }
@@ -50,12 +57,12 @@ impl Api for Fake {
     fn me(&self, _: &str) -> Result<MeResponse, ApiError> {
         let s = self.s();
         if s.offline { return Err(ApiError::Network); }
-        Ok(MeResponse { device_id: "dev".into(), characters: s.linked.iter().map(|&id| LinkedCharacter { character_id: id, character_name: format!("Pilot {id}"), corporation_ticker: None, alliance_ticker: None }).collect() })
+        Ok(MeResponse { device_id: "dev".into(), characters: s.linked.iter().map(|&id| LinkedCharacter { character_id: id, character_name: format!("Pilot {id}"), corporation_ticker: None, alliance_ticker: None, location_shared: s.location_shared.contains(&id) }).collect() })
     }
     fn status(&self, _: &str) -> Result<StatusResponse, ApiError> {
         let s = self.s();
         if s.offline { return Err(ApiError::Network); }
-        Ok(StatusResponse { server_time: iso(0), poll_after_seconds: 10, reports: s.reports.clone() })
+        Ok(StatusResponse { server_time: iso(0), poll_after_seconds: 10, reports: s.reports.clone(), locations: s.locations.clone() })
     }
     fn lines(&self, _: &str, req: &LinesRequest) -> Result<LinesResponse, ApiError> {
         let mut s = self.s();
@@ -484,4 +491,83 @@ fn done_7_a_50_mb_log_is_read_in_bounded_slices() {
     eprintln!("50 MB: {ticks} ticks, worst {:?}", worst);
     assert!(e.queued() > 200_000, "every line queued");
     let _ = unix_seconds;
+}
+
+// ---------------------------------------------------------------- location from EVE (0.1.1)
+
+#[test]
+fn eve_places_a_pilot_whose_log_has_no_location_yet() {
+    let rig = Rig::new(&[1, 2]);
+    let t = rig.now() - 60;
+    rig.fake.open("BR-1", &["4M6-GJ"], t - 30);
+    rig.fake.share_location(&[1, 2]);
+    let here = rig.session(1, t - 100);     // logged in in space: no undock or jump line
+    let there = rig.session(2, t - 100);
+    let h1 = here.combat(t, 1);
+    there.combat(t, 2);
+    rig.fake.see(1, "4M6-GJ", t + 20);
+    rig.fake.see(2, "Jita", t + 20);
+    let e = rig.engine();
+    rig.run(&e, 3);
+    assert_eq!(rig.fake.raws(), vec![h1], "EVE says 1 is in the fight and 2 is not");
+    let snap = e.snapshot();
+    assert!(snap.questions.is_empty(), "nobody is asked");
+    let c1 = snap.characters.iter().find(|c| c.character_id == 1).unwrap();
+    assert_eq!(c1.last_system.as_deref(), Some("4M6-GJ"));
+    assert!(c1.system_from_eve && c1.location_shared);
+    assert!(matches!(c1.state, CharacterState::Sharing));
+}
+
+#[test]
+fn with_location_on_the_app_waits_for_eve_before_asking() {
+    let rig = Rig::new(&[1]);
+    let t = rig.now() - 60;
+    rig.fake.open("BR-1", &["4M6-GJ"], t - 30);
+    rig.fake.share_location(&[1]);
+    let log = rig.session(1, t - 100);
+    let c1 = log.combat(t, 1);
+    let e = rig.engine();
+    rig.run(&e, 3);
+    assert!(rig.fake.raws().is_empty());
+    assert!(e.snapshot().questions.is_empty(), "no question while a sighting may still come");
+    rig.fake.see(1, "4M6-GJ", rig.now());
+    rig.run(&e, 3);
+    assert_eq!(rig.fake.raws(), vec![c1], "the backlog goes once EVE has placed the pilot");
+}
+
+#[test]
+fn a_sighting_after_the_first_jump_cannot_place_lines_before_it() {
+    let rig = Rig::new(&[1]);
+    let t = rig.now() - 60;
+    rig.fake.open("BR-1", &["4M6-GJ"], t - 30);
+    rig.fake.share_location(&[1]);
+    let log = rig.session(1, t - 100);
+    log.combat(t, 1);                       // where? the log does not say
+    log.jump(t + 5, "4M6-GJ");
+    let after = log.combat(t + 6, 2);
+    rig.fake.see(1, "4M6-GJ", t + 10);      // after the jump: says nothing about t
+    let e = rig.engine();
+    rig.run(&e, 3);
+    assert!(rig.fake.raws().is_empty(), "the line before the jump holds the rest back");
+    rig.advance(100);                       // past the wait for a sighting
+    rig.run(&e, 2);
+    let qs = e.snapshot().questions;
+    assert_eq!(qs.len(), 1, "so the pilot is asked");
+    e.answer("BR-1", &qs[0].session_id, false);
+    rig.run(&e, 3);
+    assert_eq!(rig.fake.raws(), vec![after], "after the jump the log decides");
+}
+
+#[test]
+fn without_location_the_app_asks_at_once_and_ignores_stray_sightings() {
+    let rig = Rig::new(&[1]);
+    let t = rig.now() - 60;
+    rig.fake.open("BR-1", &["4M6-GJ"], t - 30);
+    let log = rig.session(1, t - 100);
+    log.combat(t, 1);
+    rig.fake.see(2, "4M6-GJ", t);           // another device's character: never stored
+    let e = rig.engine();
+    rig.run(&e, 3);
+    assert!(rig.fake.raws().is_empty());
+    assert_eq!(e.snapshot().questions.len(), 1);
 }

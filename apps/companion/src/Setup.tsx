@@ -31,6 +31,7 @@ export function Setup({ snap, info, run, onDone }: { snap: Snapshot; info: AppIn
       {step === 0 && (
         <div className="card">
           <p className="secondary">{t.setup.signIn.body}</p>
+          <p className="secondary">{t.setup.signIn.location}</p>
           <p className="muted legal-note">{t.legal.risk}</p>
           {!signedIn ? (
             <div className="row">

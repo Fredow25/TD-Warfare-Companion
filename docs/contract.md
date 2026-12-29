@@ -11,9 +11,15 @@ Every request sends `X-Companion-Contract: 1`. Authenticated calls send
 | `POST /companion/auth/start` | `{ codeChallenge, codeChallengeMethod: "S256", redirectUri, state }` → `{ authorizeUrl, expiresAt }`. Optional bearer token: add a character to that device |
 | `POST /companion/auth/exchange` | `{ code, codeVerifier, redirectUri, deviceName? }` → `{ deviceToken, deviceId }` |
 | `DELETE /companion/auth/device` | → 204 |
-| `GET /companion/me` | → `{ deviceId, characters: [{ characterId, characterName, corporationTicker, allianceTicker }] }` |
-| `GET /companion/status` | → `{ serverTime, pollAfterSeconds, reports: [{ reportId, title, systems: [{ systemId, name }], startedAt, state: "live"\|"closed", url? }] }` |
+| `GET /companion/me` | → `{ deviceId, characters: [{ characterId, characterName, corporationTicker, allianceTicker, locationShared? }] }` |
+| `GET /companion/status` | → `{ serverTime, pollAfterSeconds, reports: [{ reportId, title, systems: [{ systemId, name }], startedAt, state: "live"\|"closed", url? }], locations?: [{ characterId, systemId, name, observedAt }] }` |
 | `POST /companion/lines` | `{ reportId, characterId, sessionId, lines: [{ offset, timestamp, raw }] }` (1–500) → `{ accepted, duplicates, acceptedOffset, reportState }` |
+
+`locationShared` and `locations` were added in app 0.1.1 and are **optional** within contract v1:
+older apps ignore them, and an app talking to an older server sees neither. `locations` holds
+this device's own characters only, while a report is live: where ESI saw each one and when
+(`observedAt`, ISO UTC, when ESI produced the answer). The server gets them with the
+`esi-location.read_location.v1` scope a pilot may grant at companion sign-in.
 
 ## Sign-in
 

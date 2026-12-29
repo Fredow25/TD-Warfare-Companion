@@ -15,6 +15,9 @@ pub struct LinkedCharacter {
     pub character_name: String,
     pub corporation_ticker: Option<String>,
     pub alliance_ticker: Option<String>,
+    /// The character granted the location scope: the server can tell its system while a report is live.
+    #[serde(default)]
+    pub location_shared: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -40,7 +43,19 @@ pub struct ActiveReport {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct StatusResponse { pub server_time: String, pub poll_after_seconds: u64, pub reports: Vec<ActiveReport> }
+pub struct StatusResponse {
+    pub server_time: String,
+    pub poll_after_seconds: u64,
+    pub reports: Vec<ActiveReport>,
+    /// This device's characters' current system, from ESI (only while a report is live). Optional in contract v1.
+    #[serde(default)]
+    pub locations: Vec<CharacterLocation>,
+}
+
+/// Where ESI saw a character, and when.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CharacterLocation { pub character_id: i64, pub system_id: i64, pub name: String, pub observed_at: String }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct RawLine { pub offset: u64, pub timestamp: String, pub raw: String }

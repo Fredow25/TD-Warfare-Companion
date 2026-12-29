@@ -95,13 +95,18 @@ export function createMockServer(opts: MockOptions = {}) {
   // ---------- me / status ----------
   app.get('/companion/me', (req, res) => {
     const d = auth(req, res); if (!d) return;
-    const body: MeResponse = { deviceId: d.id, characters: store.characters.filter(c => d.characters.includes(c.characterId)) };
+    const body: MeResponse = { deviceId: d.id, characters: store.characters.filter(c => d.characters.includes(c.characterId)).map(c => ({ ...c, locationShared: store.locations.has(c.characterId) })) };
     res.json(body);
   });
 
   app.get('/companion/status', (req, res) => {
-    if (!auth(req, res)) return;
-    const body: StatusResponse = { serverTime: isoNow(), pollAfterSeconds: opts.pollAfterSeconds ?? 10, reports: store.activeReports(baseUrl()) };
+    const d = auth(req, res); if (!d) return;
+    const reports = store.activeReports(baseUrl());
+    // Like the real server: only this device's characters, only while a report is live.
+    const locations = reports.some(r => r.state === 'live')
+      ? d.characters.filter(id => store.locations.has(id)).map(id => ({ characterId: id, ...store.locations.get(id)! }))
+      : [];
+    const body: StatusResponse = { serverTime: isoNow(), pollAfterSeconds: opts.pollAfterSeconds ?? 10, reports, locations };
     res.json(body);
   });
 
@@ -181,6 +186,15 @@ ${store.characters.map((c, i) => `<label><input type="checkbox" name="c" value="
     res.json({ faults: store.faults });
   });
   ctl.delete('/fault', (_req, res) => { store.faults = []; res.json({ faults: [] }); });
+  /** { characterId, name, systemId? } — "ESI" now sees that character there. name omitted: forget it. */
+  ctl.post('/location', (req, res) => {
+    const id = Number(req.body?.characterId);
+    if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'bad_request' });
+    if (!req.body?.name) { store.locations.delete(id); return res.json({ characterId: id, location: null }); }
+    const loc = { systemId: Number(req.body.systemId) || 30000142, name: String(req.body.name), observedAt: isoNow() };
+    store.locations.set(id, loc);
+    res.json({ characterId: id, location: loc });
+  });
   /** { seconds } — omit for "until /mock/online". */
   ctl.post('/offline', (req, res) => { const s = Number(req.body?.seconds); store.offlineUntil = Number.isFinite(s) && s > 0 ? Date.now() + s * 1000 : Infinity; res.json({ offline: true, seconds: Number.isFinite(s) ? s : null }); });
   ctl.post('/online', (_req, res) => { store.offlineUntil = 0; res.json({ offline: false }); });

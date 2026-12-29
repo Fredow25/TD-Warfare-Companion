@@ -10,6 +10,7 @@ const HELP = `Commands:
   offline [seconds]                       drop every /companion connection (until "online" if no seconds)
   online
   revoke                                  invalidate every device token (next call → 401)
+  location <characterId> [system[:id]]    "ESI" sees that character there (no system: forget it)  e.g. location 90000001 4M6-GJ:30004759
   lines [reportId] [--character id]       what the server received
   reset                                   forget everything
 Env: MOCK_URL (default http://127.0.0.1:8787)`;
@@ -43,6 +44,10 @@ async function main() {
       const ch = flag('--character');
       const q = new URLSearchParams({ ...(args[0] ? { reportId: args[0] } : {}), ...(ch ? { characterId: ch } : {}) });
       return call('GET', `/lines?${q}`);
+    }
+    case 'location': {
+      const [name, systemId] = (args[1] ?? '').split(':');
+      return call('POST', '/location', { characterId: Number(args[0]), ...(name ? { name, systemId: Number(systemId) || undefined } : {}) });
     }
     case 'reset': return call('POST', '/reset');
     default: console.log(HELP);
