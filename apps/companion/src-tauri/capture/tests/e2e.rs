@@ -15,7 +15,9 @@ use std::time::{Duration, Instant};
 struct Mock { child: Child, base: String }
 impl Drop for Mock { fn drop(&mut self) { let _ = self.child.kill(); let _ = self.child.wait(); } }
 
-fn repo_root() -> PathBuf { PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../..").canonicalize().unwrap() }
+// <repo>/apps/companion/src-tauri/capture → <repo>. No canonicalize(): on Windows it returns a
+// \\?\ verbatim path, which Node cannot open as its entry script.
+fn repo_root() -> PathBuf { std::path::Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(4).unwrap().to_path_buf() }
 
 fn start_mock() -> Option<Mock> {
     if Command::new("node").arg("--version").output().is_err() { eprintln!("node not found: skipping e2e"); return None; }
